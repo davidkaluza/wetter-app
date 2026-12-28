@@ -1,0 +1,86 @@
+export interface Translations {
+  app: {
+    name: string;
+    language: string;
+    tabForecast: string;
+    tabRadar: string;
+    pullToRefresh: string;
+    refreshing: string;
+    lastUpdated: string;
+    staleWarning: string;
+    offline: string;
+    error: string;
+    retry: string;
+    empty: string;
+    search: string;
+    searchPlaceholder: string;
+    useMyLocation: string;
+    locating: string;
+    locationError: string;
+    noResults: string;
+    add: string;
+    remove: string;
+    moveUp: string;
+    moveDown: string;
+    cancel: string;
+    close: string;
+    manageFavorites: string;
+    installHintIos: string;
+    dismiss: string;
+  };
+  forecast: {
+    now: string;
+    today: string;
+    tomorrow: string;
+    feelsLike: string;
+    wind: string;
+    humidity: string;
+    uv: string;
+    precipChance: string;
+    hourly: string;
+    daily: string;
+    sunrise: string;
+    sunset: string;
+    sunshine: string;
+    high: string;
+    low: string;
+  };
+  radar: {
+    title: string;
+    source: string;
+    loading: string;
+    play: string;
+    pause: string;
+  };
+  wmo: Record<
+    | '0'
+    | '1'
+    | '2'
+    | '3'
+    | '45'
+    | '48'
+    | '51'
+    | '53'
+    | '55'
+    | '56'
+    | '57'
+    | '61'
+    | '63'
+    | '65'
+    | '66'
+    | '67'
+    | '71'
+    | '73'
+    | '75'
+    | '77'
+    | '80'
+    | '81'
+    | '82'
+    | '85'
+    | '86'
+    | '95'
+    | '96'
+    | '99',
+    string
+  >;
+}
