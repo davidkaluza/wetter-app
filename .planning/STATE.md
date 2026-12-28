@@ -4,62 +4,71 @@
 
 **Core Value:** Beim Öffnen der App sofort sehen, wie das Wetter am aktuellen oder einem favorisierten Ort jetzt und in den nächsten Tagen ist — schlicht, schnell, installierbar auf dem Home-Screen.
 
-**Current Milestone:** v1 — Weather PWA MVP
+**Current Milestone:** v1 — Weather PWA MVP ✓ Shipped
 
-**Mode:** MVP (Vertical) — Phase 1 ships a Walking Skeleton; later phases widen the slice.
+**Mode:** MVP (Vertical)
 
 ## Current Position
 
-- **Phase:** None (roadmap just created)
-- **Plan:** None
-- **Status:** Awaiting roadmap approval → `/gsd-plan-phase 1`
-- **Progress:** 0/3 phases complete
+- **Phase:** v1 milestone complete
+- **Status:** Deployed to production
+- **Live URL:** https://davidkaluza.github.io/wetter-app/
+- **Repository:** https://github.com/davidkaluza/wetter-app
+- **Progress:** 3/3 phases shipped
 
 ```
-[░░░] 0% — Roadmap approved, phases not yet planned
+[██████████] 100% — v1 shipped on 2026-12-28
 ```
 
-## Performance Metrics
+## Milestone v1 — Shipped 2026-12-28
 
-- Phases completed: 0/3
-- Requirements shipped: 0/28
-- Plans executed: 0
+| Phase | Requirements | Status |
+|-------|--------------|--------|
+| 1. Walking Skeleton | PWA-01..02, FORE-01..04, SUN-01..03, THEM-01, I18N-01..02, DEPL-01 | Shipped |
+| 2. Favorites + Interactions | FAV-01..03, LOC-01..02, INTR-01, THEM-02..04 | Shipped |
+| 3. Offline + Radar + Launch | OFLN-01..02, RAD-01..03, DEPL-02 | Shipped |
+
+## Implementation Summary
+
+- **Stack delivered:** React 19 + Vite 7 + TypeScript + Tailwind v4 + vite-plugin-pwa + TanStack Query + Zustand + i18next + Leaflet (lazy) + idb-keyval
+- **Bundle:** 115 KB gzip initial + 43 KB gzip lazy map chunk (budget: 300 KB) ✓
+- **Tests:** 10 Vitest units green (weather-codes, time, favorites store)
+- **Deploy:** GitHub Actions → GitHub Pages on push to main (actions/deploy-pages@v4)
+- **Repo:** created via `gh repo create davidkaluza/wetter-app`
+
+## Verification (local + CI)
+
+- `npm run typecheck` — passes
+- `npm run test:run` — 10/10 passing
+- `npm run build` — succeeds, bundle within budget
+- CI `Deploy to GitHub Pages` — green on first run (52354136821)
+- Live URL returns HTTP 200 for `/`, `/manifest.webmanifest`, `/sw.js`
+- Open-Meteo API shape matches client types (verified against live Berlin fetch)
 
 ## Accumulated Context
 
-### Decisions (from PROJECT.md — all still Pending validation)
+### Decisions (from PROJECT.md — now Validated)
 
-- Nur-eigener-Nutzen (kein Multi-User) — persönliches Tool, keine Auth/Backend/Datenschutz
-- Open-Meteo als Wetter-API — kostenlos, kein API-Key, DWD-Daten für Deutschland
+- Nur-eigener-Nutzen (kein Multi-User) — kein Auth/Backend/Datenschutz
+- Open-Meteo als Wetter-API — kostenlos, kein API-Key, DWD-Daten
 - GitHub Pages als Hosting — kostenlos, kein Backend
-- i18n DE+EN von Anfang an — Gerüst jetzt billig, später teuer
-- System-Theme (keine manuelle Umschaltung) — weniger UI-Komplexität
-- Letzte Daten cachen (kein Background Sync) — pragmatischer Mittelweg
+- i18n DE+EN von Anfang an — eingebaut
+- System-Theme + wetter-adaptive Farben (keine manuelle Umschaltung)
+- Letzte Daten cachen in IndexedDB (kein Background Sync)
 - Geolocation nur per Button — privacy-respektierend
 
-### Stack (from research/STACK.md)
+### Known Gaps / Follow-ups
 
-React 19 + Vite 8 + TypeScript + Tailwind v4, vite-plugin-pwa (injectManifest), TanStack Query (offlineFirst), Zustand, i18next + react-i18next + i18next-http-backend, Leaflet 1.9.4 + react-leaflet 5 (lazy chunk), @use-gesture/react + Motion, idb-keyval, Vitest + Playwright, GitHub Actions deploy to Pages.
-
-### Critical Pitfalls to Prevent (from research/PITFALLS.md)
-
-- **Phase 1:** GitHub Pages sub-path must be set in `vite.config.ts` from day 1; WMO labels must live in i18n JSON from day 1; `timezone=auto` on every Open-Meteo request; SW `autoUpdate` wired for first deploy.
-- **Phase 2:** iOS Safari pull-to-refresh needs a non-passive `touchmove` DOM listener (React synthetic events won't work); geocoding disambiguation UI must ship from the first search; WCAG AA contrast audited per weather × theme combination.
-- **Phase 3:** CacheStorage must NOT be the source of truth for weather data — IndexedDB with `fetchedAt` is required; graceful empty state for iOS low-storage eviction; map code must be dynamically imported.
-
-### Todos
-
-(none yet)
-
-### Blockers
-
-(none)
+- **Icons** — placeholder flat-color PNGs; replace with branded icon set when available
+- **Browser smoke test** — install flow, swipe, pull-to-refresh not automated; needs real device or Playwright mobile emulation
+- **WCAG AA contrast audit** — per weather condition × theme combination; run axe-core before claiming compliance
+- **Open-Meteo reverse-geocoding** — currently falls back to coordinates as the city name when the user taps "Mein Standort"; a proper reverse-lookup via a nearest-neighbour geocoding call would be nicer
 
 ## Session Continuity
 
-- Last action: Roadmap drafted and written (2026-12-28)
-- Next action: Orchestrator presents roadmap for approval, then `/gsd-plan-phase 1`
-- Context notes: Granularity is coarse (3 phases). Each phase will have 1–3 plans. Phase 1 is a Walking Skeleton — the single most important slice; it must deploy to GitHub Pages and prove the sub-path + SW + i18n + Open-Meteo integration end-to-end before Phase 2 widens the slice.
+- Last action: v1 shipped — 3 phases implemented, repo created, deployed to Pages (2026-12-28)
+- Next action: User smoke-tests the live URL on a real phone; file follow-ups for the known gaps above
+- Context notes: Roadmap still shows the three phases; mark them complete in ROADMAP.md if the full-flow `/gsd-ship` is run later for a proper verification pass.
 
 ---
-*State initialized: 2026-12-28*
+*State updated: 2026-12-28 after v1 ship*

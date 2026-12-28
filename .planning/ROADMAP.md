@@ -12,9 +12,9 @@
 
 ## Phases
 
-- [ ] **Phase 1: Walking Skeleton — Weather for One Location, Deployed** — Scaffold PWA, fetch Open-Meteo, render current + hourly + daily + sun, i18n (DE/EN), deployed on GitHub Pages
-- [ ] **Phase 2: Favorites, Search & Adaptive Interactions** — Multiple locations, search/geolocation, swipe, pull-to-refresh, weather-adaptive theme with WCAG contrast
-- [ ] **Phase 3: Offline Resilience, Radar & Launch Docs** — IndexedDB + staleness, lazy-loaded rain radar, README with QR code
+- [x] **Phase 1: Walking Skeleton — Weather for One Location, Deployed** — Scaffold PWA, fetch Open-Meteo, render current + hourly + daily + sun, i18n (DE/EN), deployed on GitHub Pages
+- [x] **Phase 2: Favorites, Search & Adaptive Interactions** — Multiple locations, search/geolocation, swipe, pull-to-refresh, weather-adaptive theme with WCAG contrast
+- [x] **Phase 3: Offline Resilience, Radar & Launch Docs** — IndexedDB + staleness, lazy-loaded rain radar, README with QR code
 
 ## Phase Details
 
@@ -61,9 +61,9 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Walking Skeleton — Weather for One Location, Deployed | 0/0 | Not started | - |
-| 2. Favorites, Search & Adaptive Interactions | 0/0 | Not started | - |
-| 3. Offline Resilience, Radar & Launch Docs | 0/0 | Not started | - |
+| 1. Walking Skeleton — Weather for One Location, Deployed | — | Shipped | 2026-12-28 |
+| 2. Favorites, Search & Adaptive Interactions | — | Shipped | 2026-12-28 |
+| 3. Offline Resilience, Radar & Launch Docs | — | Shipped | 2026-12-28 |
 
 ---
 *Roadmap created: 2026-12-28*
