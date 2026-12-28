@@ -114,39 +114,39 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PWA-01 | TBD | Pending |
-| PWA-02 | TBD | Pending |
-| FORE-01 | TBD | Pending |
-| FORE-02 | TBD | Pending |
-| FORE-03 | TBD | Pending |
-| FORE-04 | TBD | Pending |
-| FAV-01 | TBD | Pending |
-| FAV-02 | TBD | Pending |
-| FAV-03 | TBD | Pending |
-| LOC-01 | TBD | Pending |
-| LOC-02 | TBD | Pending |
-| SUN-01 | TBD | Pending |
-| SUN-02 | TBD | Pending |
-| SUN-03 | TBD | Pending |
-| RAD-01 | TBD | Pending |
-| RAD-02 | TBD | Pending |
-| RAD-03 | TBD | Pending |
-| INTR-01 | TBD | Pending |
-| THEM-01 | TBD | Pending |
-| THEM-02 | TBD | Pending |
-| THEM-03 | TBD | Pending |
-| THEM-04 | TBD | Pending |
-| I18N-01 | TBD | Pending |
-| I18N-02 | TBD | Pending |
-| OFLN-01 | TBD | Pending |
-| OFLN-02 | TBD | Pending |
-| DEPL-01 | TBD | Pending |
-| DEPL-02 | TBD | Pending |
+| PWA-01 | Phase 1 | Pending |
+| PWA-02 | Phase 1 | Pending |
+| FORE-01 | Phase 1 | Pending |
+| FORE-02 | Phase 1 | Pending |
+| FORE-03 | Phase 1 | Pending |
+| FORE-04 | Phase 1 | Pending |
+| FAV-01 | Phase 2 | Pending |
+| FAV-02 | Phase 2 | Pending |
+| FAV-03 | Phase 2 | Pending |
+| LOC-01 | Phase 2 | Pending |
+| LOC-02 | Phase 2 | Pending |
+| SUN-01 | Phase 1 | Pending |
+| SUN-02 | Phase 1 | Pending |
+| SUN-03 | Phase 1 | Pending |
+| RAD-01 | Phase 3 | Pending |
+| RAD-02 | Phase 3 | Pending |
+| RAD-03 | Phase 3 | Pending |
+| INTR-01 | Phase 2 | Pending |
+| THEM-01 | Phase 1 | Pending |
+| THEM-02 | Phase 2 | Pending |
+| THEM-03 | Phase 2 | Pending |
+| THEM-04 | Phase 2 | Pending |
+| I18N-01 | Phase 1 | Pending |
+| I18N-02 | Phase 1 | Pending |
+| OFLN-01 | Phase 3 | Pending |
+| OFLN-02 | Phase 3 | Pending |
+| DEPL-01 | Phase 1 | Pending |
+| DEPL-02 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 28 total
-- Mapped to phases: 0 (roadmap pending)
-- Unmapped: 28 — Traceability wird vom Roadmapper gefüllt
+- Mapped to phases: 28
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-12-28*
