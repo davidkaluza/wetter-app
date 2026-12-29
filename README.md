@@ -19,7 +19,7 @@ Scanne den QR-Code mit dem Handy, öffne die Seite und tippe auf „Zum Home-Bil
 - Mehrere Favoritenorte, per Swipe durchblätterbar
 - Ort per Textsuche oder GPS-Button hinzufügen
 - Sonnenauf-/-untergang und Sonnenstunden
-- Regenradar als Kartenansicht (lazy geladen)
+- Regenradar als topografische Kartenansicht (OpenTopoMap + RainViewer, lazy geladen)
 - Pull-to-Refresh (iOS-tauglich)
 - Wetter- und tageszeit-adaptive Hintergrundfarben
 - Deutsch + Englisch (folgt der Browser-Sprache)
@@ -76,10 +76,9 @@ node scripts/generate-readme-qr.mjs https://davidkaluza.github.io/wetter-app/
 
 ## Datenquellen
 
-- **Open-Meteo Forecast API** — frei, kein API-Key, DWD-Datengrundlage für Deutschland
-- **Open-Meteo Geocoding API** — Städtesuche inklusive Sprach-Parameter
-- **RainViewer Tiles** — frei, kein API-Key, Max-Zoom 7
-- **OpenStreetMap** — Kartenkacheln für die Radar-Ansicht
+- **Open-Meteo Forecast / Air-Quality / Geocoding API** — frei, kein API-Key, DWD-Datengrundlage für Deutschland
+- **RainViewer Tiles** — frei, kein API-Key, Max-Zoom 7 — Niederschlags-Overlay
+- **OpenTopoMap** — frei, kein API-Key, topografische Basiskarte
 
 ## Datenschutz
 

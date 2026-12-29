@@ -44,9 +44,12 @@ export function RadarView({ location }: Props) {
       zoomControl: false,
       attributionControl: true,
     });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© OpenStreetMap',
+    // OpenTopoMap: free, no key, topographic contour lines + shaded relief.
+    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      subdomains: 'abc',
+      attribution:
+        'Map data: © OpenStreetMap, SRTM | Map style: © OpenTopoMap (CC-BY-SA)',
     }).addTo(map);
     L.marker([location.latitude, location.longitude]).addTo(map);
     mapRef.current = map;

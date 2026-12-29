@@ -69,10 +69,10 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /^https:\/\/[a-z0-9]+\.tile\.openstreetmap\.org\/.*/i,
+            urlPattern: /^https:\/\/[a-c]\.tile\.opentopomap\.org\/.*/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'osm-tiles',
+              cacheName: 'opentopomap-tiles',
               expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 14 },
               cacheableResponse: { statuses: [0, 200] },
             },

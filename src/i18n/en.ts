@@ -94,7 +94,7 @@ export const en: Translations = {
   },
   radar: {
     title: 'Rain radar',
-    source: 'Data: RainViewer · Map: OpenStreetMap',
+    source: 'Radar: RainViewer · Map: OpenTopoMap',
     loading: 'Loading map…',
     play: 'Play',
     pause: 'Pause',
