@@ -36,8 +36,8 @@ export function AppShell({ tab, onTabChange, children }: Props) {
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <header className="sticky top-0 z-10 pt-[env(safe-area-inset-top)] px-4 pb-2">
-        <div className="wx-card px-4 py-2 flex items-center gap-3">
+      <header className="wx-header-surface sticky top-0 z-20 pt-[env(safe-area-inset-top)] px-4 pb-2">
+        <div className="wx-header-pill px-4 py-2 flex items-center gap-3">
           <button
             type="button"
             onClick={() => setManageOpen(true)}
@@ -76,7 +76,7 @@ export function AppShell({ tab, onTabChange, children }: Props) {
         )}
       </header>
 
-      <main className="flex-1 px-4 pb-24 swipe-x">{children}</main>
+      <main className="flex-1 px-4 pb-40 swipe-x">{children}</main>
 
       <nav
         className="fixed bottom-0 inset-x-0 pb-[env(safe-area-inset-bottom)] px-4"

@@ -1,5 +1,5 @@
 import { useDrag } from '@use-gesture/react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWeather } from '../hooks/useWeather';
 import { useFavoritesStore, type Location } from '../stores/favorites';
@@ -24,7 +24,16 @@ export function ForecastView({ location }: Props) {
   const setActive = useFavoritesStore((s) => s.setActive);
   const query = useWeather(location);
   const [offset, setOffset] = useState(0);
+  const [enterFrom, setEnterFrom] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const prevLocationId = useRef(location.id);
+
+  // When the active location changes, kick off the enter animation from
+  // the opposite side of the finger's swipe direction.
+  useEffect(() => {
+    if (prevLocationId.current === location.id) return;
+    prevLocationId.current = location.id;
+  }, [location.id]);
 
   const current = query.data?.response.current;
   const daily = query.data?.response.daily;
@@ -50,7 +59,11 @@ export function ForecastView({ location }: Props) {
       if (shouldSwitch) {
         const dir = dx < 0 ? 1 : -1;
         const next = Math.min(Math.max(activeIndex + dir, 0), favorites.length - 1);
-        setActive(next);
+        if (next !== activeIndex) {
+          // New content enters from the direction the finger was pulling.
+          setEnterFrom(dir === 1 ? '24px' : '-24px');
+          setActive(next);
+        }
       } else {
         cancel?.();
       }
@@ -90,12 +103,18 @@ export function ForecastView({ location }: Props) {
       <div
         {...bind()}
         ref={containerRef}
-        className="transition-transform touch-pan-y"
+        className="touch-pan-y"
         style={{
-          transform: `translateX(${offset * 0.25}px)`,
+          transform: `translateX(${offset}px)`,
+          transition: offset === 0 ? 'transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1)' : 'none',
         }}
       >
-        <div className="pt-4 space-y-4">
+        <div
+          key={location.id}
+          className={`pt-4 space-y-4 ${enterFrom ? 'wx-enter' : ''}`}
+          style={enterFrom ? ({ ['--wx-enter-from' as string]: enterFrom } as React.CSSProperties) : undefined}
+          onAnimationEnd={() => setEnterFrom(null)}
+        >
           <CurrentConditions
             current={response.current}
             hourly={response.hourly}

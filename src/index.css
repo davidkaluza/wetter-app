@@ -30,11 +30,20 @@
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
-  overscroll-behavior-y: none;
+  /* `contain` keeps iOS rubber-band bounce (smooth feel) but prevents
+     scroll-chaining to the browser so the in-app pull-to-refresh still wins. */
+  overscroll-behavior-y: contain;
   -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Explicit iOS momentum hint — a no-op on modern Safari but keeps
+     legacy webviews using inertial scrolling. */
+  -webkit-overflow-scrolling: touch;
 }
 
 body {
@@ -56,6 +65,29 @@ body {
   color: var(--color-wx-fg);
 }
 
+/* Header surface: solid fill that extends into the safe-area, so scrolled
+   content never peeks through the top bar. */
+.wx-header-surface {
+  background: var(--color-wx-bg-end);
+  color: var(--color-wx-fg);
+}
+
+.wx-header-pill {
+  /* Fully opaque, slightly lighter than the surface so the pill reads crisply.
+     color-mix is supported on iOS 16.4+ / Chrome 111+ — covered for a 2026 PWA.
+     Fallback for older engines stays legible but a shade less distinct. */
+  background: color-mix(in oklab, var(--color-wx-bg-end), white 9%);
+  border: 1px solid var(--color-wx-card-border);
+  border-radius: 1.25rem;
+  color: var(--color-wx-fg);
+}
+
+@supports not (background: color-mix(in oklab, red, blue)) {
+  .wx-header-pill {
+    background: var(--color-wx-bg-end);
+  }
+}
+
 .wx-muted {
   color: var(--color-wx-fg-muted);
 }
@@ -75,6 +107,24 @@ body {
 }
 .no-scrollbar {
   scrollbar-width: none;
+}
+
+/* Favorite-switch entry animation: fade + small directional slide.
+   Direction is set as a CSS custom property on the mounting element. */
+.wx-enter {
+  animation: wxEnter 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@keyframes wxEnter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--wx-enter-from, 0));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

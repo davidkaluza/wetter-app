@@ -93,7 +93,7 @@ export function PullToRefresh({ onRefresh, children }: Props) {
     <div ref={rootRef} className="relative">
       <div
         aria-hidden={!pull && !refreshing}
-        className="absolute inset-x-0 -top-10 flex items-center justify-center pointer-events-none"
+        className="absolute inset-x-0 -top-10 z-10 flex items-center justify-center pointer-events-none"
         style={{ transform: `translateY(${pull}px)`, opacity: refreshing ? 1 : progress }}
       >
         <div className="wx-card px-3 py-1 text-xs">
