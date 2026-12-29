@@ -93,7 +93,7 @@ export function NowcastStrip({ minutely, now }: Props) {
           return (
             <li
               key={idx}
-              className="flex-1 flex items-end"
+              className="flex-1 h-full flex items-end"
               aria-label={`+${s.minuteOffset}min ${s.mm.toFixed(1)}mm`}
             >
               <div

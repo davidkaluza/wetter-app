@@ -61,7 +61,8 @@ export function CurrentConditions({
   const trend = pressureTrend(current.pressure_msl, hourly.pressure_msl[pastIdx] ?? current.pressure_msl);
 
   const lowVisibility = typeof visibility === 'number' && visibility < 5000;
-  const hasSnow = typeof snowDepth === 'number' && snowDepth > 0.5;
+  // Open-Meteo reports snow depth in metres; show from 1 cm.
+  const hasSnow = typeof snowDepth === 'number' && snowDepth >= 0.01;
   const showFreezing =
     typeof freezingLevel === 'number' && freezingLevel > 0 && freezingLevel < 2500;
   const thunderRisk = typeof cape === 'number' && cape > 500;
