@@ -3,25 +3,27 @@
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Default weather theme (clear day). Overridden at runtime by ThemeEngine. */
-  --color-wx-bg-start: #87ceeb;
-  --color-wx-bg-end: #4aa3d9;
-  --color-wx-fg: #0b1324;
-  --color-wx-fg-muted: #1f2937;
-  --color-wx-accent: #0284c7;
-  --color-wx-card: rgba(255, 255, 255, 0.55);
-  --color-wx-card-border: rgba(255, 255, 255, 0.7);
+  /* Default theme — overridden at runtime by ThemeEngine when weather loads.
+     Flat, neutral gray (no bright top). Light-mode defaults below;
+     prefers-color-scheme: dark overrides them. */
+  --color-wx-bg-start: #4a4d53;
+  --color-wx-bg-end: #3b3e44;
+  --color-wx-fg: #f4f4f5;
+  --color-wx-fg-muted: #d4d4d8;
+  --color-wx-accent: #a1a1aa;
+  --color-wx-card: rgba(255, 255, 255, 0.08);
+  --color-wx-card-border: rgba(255, 255, 255, 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-wx-bg-start: #0b1324;
-    --color-wx-bg-end: #0f172a;
-    --color-wx-fg: #f8fafc;
-    --color-wx-fg-muted: #cbd5e1;
-    --color-wx-accent: #38bdf8;
-    --color-wx-card: rgba(15, 23, 42, 0.55);
-    --color-wx-card-border: rgba(148, 163, 184, 0.3);
+    --color-wx-bg-start: #1b1c1f;
+    --color-wx-bg-end: #141518;
+    --color-wx-fg: #f4f4f5;
+    --color-wx-fg-muted: #a1a1aa;
+    --color-wx-accent: #d4d4d8;
+    --color-wx-card: rgba(255, 255, 255, 0.06);
+    --color-wx-card-border: rgba(255, 255, 255, 0.1);
   }
 }
 
@@ -38,7 +40,7 @@ body,
 body {
   font-family: var(--font-sans);
   color: var(--color-wx-fg);
-  background: linear-gradient(180deg, var(--color-wx-bg-start) 0%, var(--color-wx-bg-end) 100%);
+  background: var(--color-wx-bg-end);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
