@@ -44,6 +44,9 @@ export function HourlyStrip({ hourly, now, daily }: Props) {
             const temp = hourly.temperature_2m[i]!;
             const code = hourly.weather_code[i]!;
             const pop = hourly.precipitation_probability[i] ?? 0;
+            const mm = hourly.precipitation[i] ?? 0;
+            const showPop = pop >= 20;
+            const showMm = mm >= 0.1;
             return (
               <li
                 key={iso}
@@ -57,8 +60,12 @@ export function HourlyStrip({ hourly, now, daily }: Props) {
                   {icon(code, night)}
                 </span>
                 <span className="text-sm font-medium tabular-nums">{Math.round(temp)}°</span>
-                {pop >= 20 && (
-                  <span className="text-[10px] wx-accent tabular-nums">{Math.round(pop)}%</span>
+                {(showPop || showMm) && (
+                  <span className="text-[10px] wx-accent tabular-nums">
+                    {showPop && `${Math.round(pop)}%`}
+                    {showPop && showMm && ' · '}
+                    {showMm && `${mm.toFixed(1)}mm`}
+                  </span>
                 )}
               </li>
             );

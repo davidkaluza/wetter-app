@@ -56,3 +56,36 @@ export function isSameDay(a: Date, b: Date): boolean {
     a.getDate() === b.getDate()
   );
 }
+
+/**
+ * Classify a pressure delta over ~3 h.
+ *   > +0.6 hPa → rising
+ *   < -0.6 hPa → falling
+ *   otherwise  → steady
+ */
+export type Trend = 'rising' | 'falling' | 'steady';
+export function pressureTrend(nowHpa: number, pastHpa: number): Trend {
+  const d = nowHpa - pastHpa;
+  if (d > 0.6) return 'rising';
+  if (d < -0.6) return 'falling';
+  return 'steady';
+}
+
+export function trendArrow(t: Trend): string {
+  switch (t) {
+    case 'rising':
+      return '↑';
+    case 'falling':
+      return '↓';
+    default:
+      return '→';
+  }
+}
+
+/** Convert visibility in meters to a compact human string. */
+export function formatVisibility(m: number, locale: string): string {
+  if (!Number.isFinite(m)) return '—';
+  if (m >= 10000) return `>10 km`;
+  if (m >= 1000) return `${(m / 1000).toFixed(1)} km`;
+  return `${Math.round(m)} m`.replace('.', ',').replace(',', locale.startsWith('de') ? ',' : '.');
+}

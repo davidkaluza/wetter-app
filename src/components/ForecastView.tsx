@@ -8,6 +8,8 @@ import { isNightAt } from '../lib/time';
 import { CurrentConditions } from './CurrentConditions';
 import { HourlyStrip } from './HourlyStrip';
 import { DailyForecast } from './DailyForecast';
+import { NowcastStrip } from './NowcastStrip';
+import { AirQualityCard } from './AirQualityCard';
 import { PullToRefresh } from './PullToRefresh';
 import { LastUpdated } from './LastUpdated';
 
@@ -96,6 +98,7 @@ export function ForecastView({ location }: Props) {
         <div className="pt-4 space-y-4">
           <CurrentConditions
             current={response.current}
+            hourly={response.hourly}
             isNight={isNight}
             city={location.name}
             sunrise={response.daily.sunrise[0]}
@@ -103,12 +106,17 @@ export function ForecastView({ location }: Props) {
             sunshineSeconds={response.daily.sunshine_duration[0]}
             uvMax={response.daily.uv_index_max[0]}
           />
+          <NowcastStrip
+            minutely={response.minutely_15}
+            now={new Date(response.current.time)}
+          />
           <HourlyStrip
             hourly={response.hourly}
             now={new Date(response.current.time)}
             daily={response.daily}
           />
           <DailyForecast daily={response.daily} />
+          <AirQualityCard location={location} />
           <LastUpdated fetchedAt={fetchedAt} fromCache={fromCache} />
         </div>
       </div>
