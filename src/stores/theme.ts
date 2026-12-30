@@ -13,7 +13,7 @@ function applyTokens(code: number, isNight: boolean, darkTheme: boolean): void {
   root.setProperty('--color-wx-card-border', t.cardBorder);
 
   const metas = document.querySelectorAll('meta[name="theme-color"]');
-  metas.forEach((m) => m.setAttribute('content', darkTheme || isNight ? t.bgEnd : t.bgStart));
+  metas.forEach((m) => m.setAttribute('content', t.bgStart));
 }
 
 /** Install the engine on mount: track system theme and expose setters. */

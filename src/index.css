@@ -4,12 +4,12 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Default theme — overridden at runtime by ThemeEngine when weather loads.
-     Flat, neutral gray (no bright top). Light-mode defaults below;
+     Neutral gray gradient, darker at the top. Light-mode defaults below;
      prefers-color-scheme: dark overrides them. */
-  --color-wx-bg-start: #4a4d53;
-  --color-wx-bg-end: #3b3e44;
+  --color-wx-bg-start: #3a3d42;
+  --color-wx-bg-end: #4b4e54;
   --color-wx-fg: #f4f4f5;
-  --color-wx-fg-muted: #d4d4d8;
+  --color-wx-fg-muted: #e4e4e7;
   --color-wx-accent: #a1a1aa;
   --color-wx-card: rgba(255, 255, 255, 0.08);
   --color-wx-card-border: rgba(255, 255, 255, 0.14);
@@ -17,10 +17,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-wx-bg-start: #1b1c1f;
-    --color-wx-bg-end: #141518;
+    --color-wx-bg-start: #282a2e;
+    --color-wx-bg-end: #414449;
     --color-wx-fg: #f4f4f5;
-    --color-wx-fg-muted: #a1a1aa;
+    --color-wx-fg-muted: #c8c8ce;
     --color-wx-accent: #d4d4d8;
     --color-wx-card: rgba(255, 255, 255, 0.06);
     --color-wx-card-border: rgba(255, 255, 255, 0.1);
@@ -49,11 +49,25 @@ html {
 body {
   font-family: var(--font-sans);
   color: var(--color-wx-fg);
-  background: var(--color-wx-bg-end);
-  background-attachment: fixed;
+  background: var(--color-wx-bg-start);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background 600ms ease, color 400ms ease;
+}
+
+/* Fixed layer instead of `background-attachment: fixed`, which iOS ignores.
+   The flat stretch at the top matches the opaque header, so no seam shows. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-wx-bg-start) calc(env(safe-area-inset-top) + 6rem),
+    var(--color-wx-bg-end)
+  );
 }
 
 .wx-card {
@@ -68,7 +82,12 @@ body {
 /* Header surface: solid fill that extends into the safe-area, so scrolled
    content never peeks through the top bar. */
 .wx-header-surface {
-  background: var(--color-wx-bg-end);
+  /* iOS blurs and dims the page for ~35pt below the safe area, which smeared
+     the pill. Push it down on notched devices only (no inset = no offset). */
+  padding-top: calc(
+    env(safe-area-inset-top) + min(env(safe-area-inset-top) * 0.5, 1.75rem)
+  );
+  background: var(--color-wx-bg-start);
   color: var(--color-wx-fg);
 }
 
@@ -76,7 +95,7 @@ body {
   /* Fully opaque, slightly lighter than the surface so the pill reads crisply.
      color-mix is supported on iOS 16.4+ / Chrome 111+ — covered for a 2026 PWA.
      Fallback for older engines stays legible but a shade less distinct. */
-  background: color-mix(in oklab, var(--color-wx-bg-end), white 9%);
+  background: color-mix(in oklab, var(--color-wx-bg-start), white 9%);
   border: 1px solid var(--color-wx-card-border);
   border-radius: 1.25rem;
   color: var(--color-wx-fg);
@@ -84,7 +103,7 @@ body {
 
 @supports not (background: color-mix(in oklab, red, blue)) {
   .wx-header-pill {
-    background: var(--color-wx-bg-end);
+    background: var(--color-wx-bg-start);
   }
 }
 

@@ -36,7 +36,7 @@ export function AppShell({ tab, onTabChange, children }: Props) {
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <header className="wx-header-surface sticky top-0 z-20 pt-[env(safe-area-inset-top)] px-4 pb-2">
+      <header className="wx-header-surface sticky top-0 z-20 px-4 pb-2">
         <div className="wx-header-pill px-4 py-2 flex items-center gap-3">
           <button
             type="button"
