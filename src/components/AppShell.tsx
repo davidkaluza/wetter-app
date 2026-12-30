@@ -35,7 +35,7 @@ export function AppShell({ tab, onTabChange, children }: Props) {
   const active = favorites[activeIndex];
 
   return (
-    <div className="min-h-dvh flex flex-col">
+    <div className="min-h-dvh flex flex-col overflow-x-clip">
       <header className="wx-header-surface sticky top-0 z-20 px-4 pb-2">
         <div className="wx-header-pill px-4 py-2 flex items-center gap-3">
           <button
@@ -45,12 +45,12 @@ export function AppShell({ tab, onTabChange, children }: Props) {
             aria-label={t('app.manageFavorites')}
           >
             {active ? (
-              <>
+              <span key={active.id} className="wx-fade-in">
                 {active.name}
                 {active.admin1 && active.admin1 !== active.name && (
                   <span className="wx-muted text-sm font-normal ml-2">{active.admin1}</span>
                 )}
-              </>
+              </span>
             ) : (
               t('app.name')
             )}

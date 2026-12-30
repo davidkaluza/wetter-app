@@ -1,7 +1,7 @@
 import { useDrag } from '@use-gesture/react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useWeather } from '../hooks/useWeather';
+import { useWeather, type WeatherData } from '../hooks/useWeather';
 import { useFavoritesStore, type Location } from '../stores/favorites';
 import { useAdaptiveTheme } from '../stores/theme';
 import { isNightAt } from '../lib/time';
@@ -17,23 +17,27 @@ interface Props {
   location: Location;
 }
 
+/** The page being swiped away, frozen at the finger's release point. */
+interface LeavingPage {
+  location: Location;
+  data: WeatherData;
+  x: number;
+  opacity: number;
+  dir: 1 | -1;
+}
+
+const REST = { x: 0, opacity: 1 };
+
 export function ForecastView({ location }: Props) {
   const { t } = useTranslation();
   const favorites = useFavoritesStore((s) => s.favorites);
   const activeIndex = useFavoritesStore((s) => s.activeIndex);
   const setActive = useFavoritesStore((s) => s.setActive);
   const query = useWeather(location);
-  const [offset, setOffset] = useState(0);
-  const [enterFrom, setEnterFrom] = useState<string | null>(null);
+  const [drag, setDrag] = useState(REST);
+  const [entering, setEntering] = useState<1 | -1 | null>(null);
+  const [leaving, setLeaving] = useState<LeavingPage | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const prevLocationId = useRef(location.id);
-
-  // When the active location changes, kick off the enter animation from
-  // the opposite side of the finger's swipe direction.
-  useEffect(() => {
-    if (prevLocationId.current === location.id) return;
-    prevLocationId.current = location.id;
-  }, [location.id]);
 
   const current = query.data?.response.current;
   const daily = query.data?.response.daily;
@@ -46,100 +50,135 @@ export function ForecastView({ location }: Props) {
 
   useAdaptiveTheme(current?.weather_code, isNight);
 
-  // Horizontal swipe to change favorite.
+  // Horizontal swipe to change favorite: the page fades while it follows the
+  // finger, then cross-fades with the next one on release.
   const bind = useDrag(
-    ({ last, movement: [mx], velocity: [vx], direction: [dx], cancel }) => {
+    ({ first, last, canceled, movement: [mx], velocity: [vx] }) => {
       if (favorites.length <= 1) return;
+      if (first) {
+        // A running animation would override the inline drag styles.
+        setLeaving(null);
+        setEntering(null);
+      }
+      const w = containerRef.current?.clientWidth || 320;
+      // Use the total movement, not the last direction: that one is 0 when the
+      // finger rests before release.
+      const dir = mx < 0 ? 1 : -1;
+      const next = activeIndex + dir;
+      const hasNext = next >= 0 && next < favorites.length;
+      const pos = hasNext
+        ? { x: mx, opacity: 1 - Math.min(1, Math.abs(mx) / w) * 0.7 }
+        : { x: mx * 0.25, opacity: 1 };
+
       if (!last) {
-        setOffset(mx);
+        setDrag(pos);
         return;
       }
-      const w = containerRef.current?.clientWidth ?? 320;
+      setDrag(REST);
       const shouldSwitch = Math.abs(mx) > w * 0.25 || vx > 0.4;
-      if (shouldSwitch) {
-        const dir = dx < 0 ? 1 : -1;
-        const next = Math.min(Math.max(activeIndex + dir, 0), favorites.length - 1);
-        if (next !== activeIndex) {
-          // New content enters from the direction the finger was pulling.
-          setEnterFrom(dir === 1 ? '24px' : '-24px');
-          setActive(next);
-        }
-      } else {
-        cancel?.();
-      }
-      setOffset(0);
+      if (canceled || !shouldSwitch || !hasNext) return;
+      if (query.data) setLeaving({ location, data: query.data, ...pos, dir });
+      setEntering(dir);
+      setActive(next);
     },
     { axis: 'x', filterTaps: true, pointer: { touch: true } },
   );
 
-  if (query.isLoading && !query.data) {
-    return (
-      <div className="pt-6 text-center wx-muted" role="status">
-        …
-      </div>
-    );
-  }
+  const data = query.data;
+  if (!data && !query.isLoading && !query.isError) return null;
 
-  if (query.isError && !query.data) {
-    return (
-      <div className="pt-10 flex flex-col items-center gap-3">
-        <p className="wx-muted">{t('app.error')}</p>
-        <button
-          type="button"
-          onClick={() => query.refetch()}
-          className="wx-card px-4 py-2 font-medium"
-        >
-          {t('app.retry')}
-        </button>
+  // Pages are keyed by location, so the outgoing one keeps its DOM node (and
+  // the scroll position of its hourly strip) while it fades out.
+  const pages = [
+    leaving && leaving.location.id !== location.id && (
+      <div
+        key={leaving.location.id}
+        aria-hidden="true"
+        className="wx-leave absolute inset-x-0 top-0 pointer-events-none"
+        style={
+          {
+            '--wx-leave-x': `${leaving.x}px`,
+            '--wx-leave-opacity': leaving.opacity,
+            '--wx-leave-to': `${leaving.x - leaving.dir * 80}px`,
+          } as CSSProperties
+        }
+        onAnimationEnd={() => setLeaving(null)}
+      >
+        <ForecastPage location={leaving.location} data={leaving.data} />
       </div>
-    );
-  }
-
-  if (!query.data) return null;
-  const { response, fetchedAt, fromCache } = query.data;
+    ),
+    <div
+      key={data ? location.id : `${location.id}:pending`}
+      className={entering ? 'wx-enter' : undefined}
+      style={
+        {
+          '--wx-enter-from': `${(entering ?? 0) * 48}px`,
+          transform: drag.x ? `translateX(${drag.x}px)` : undefined,
+          opacity: drag.opacity,
+          transition: drag.x
+            ? 'none'
+            : 'transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 260ms ease-out',
+        } as CSSProperties
+      }
+      // While still loading, keep the flag so the real content fades in too.
+      onAnimationEnd={() => data && setEntering(null)}
+    >
+      {data ? (
+        <ForecastPage location={location} data={data} />
+      ) : query.isError ? (
+        <div className="pt-10 flex flex-col items-center gap-3">
+          <p className="wx-muted">{t('app.error')}</p>
+          <button
+            type="button"
+            onClick={() => query.refetch()}
+            className="wx-card px-4 py-2 font-medium"
+          >
+            {t('app.retry')}
+          </button>
+        </div>
+      ) : (
+        <div className="pt-6 text-center wx-muted" role="status">
+          …
+        </div>
+      )}
+    </div>,
+  ];
 
   return (
     <PullToRefresh onRefresh={async () => void (await query.refetch())}>
-      <div
-        {...bind()}
-        ref={containerRef}
-        className="touch-pan-y"
-        style={{
-          transform: `translateX(${offset}px)`,
-          transition: offset === 0 ? 'transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1)' : 'none',
-        }}
-      >
-        <div
-          key={location.id}
-          className={`pt-4 space-y-4 ${enterFrom ? 'wx-enter' : ''}`}
-          style={enterFrom ? ({ ['--wx-enter-from' as string]: enterFrom } as React.CSSProperties) : undefined}
-          onAnimationEnd={() => setEnterFrom(null)}
-        >
-          <CurrentConditions
-            current={response.current}
-            hourly={response.hourly}
-            isNight={isNight}
-            city={location.name}
-            sunrise={response.daily.sunrise[0]}
-            sunset={response.daily.sunset[0]}
-            sunshineSeconds={response.daily.sunshine_duration[0]}
-            uvMax={response.daily.uv_index_max[0]}
-          />
-          <NowcastStrip
-            minutely={response.minutely_15}
-            now={new Date(response.current.time)}
-          />
-          <HourlyStrip
-            hourly={response.hourly}
-            now={new Date(response.current.time)}
-            daily={response.daily}
-          />
-          <DailyForecast daily={response.daily} />
-          <AirQualityCard location={location} />
-          <LastUpdated fetchedAt={fetchedAt} fromCache={fromCache} />
-        </div>
+      <div {...bind()} ref={containerRef} className="relative touch-pan-y">
+        {pages}
       </div>
     </PullToRefresh>
+  );
+}
+
+function ForecastPage({ location, data }: { location: Location; data: WeatherData }) {
+  const { response, fetchedAt, fromCache } = data;
+  const { current, hourly, daily } = response;
+  const now = new Date(current.time);
+  const sunrise = daily.sunrise[0];
+  const sunset = daily.sunset[0];
+  const isNight = sunrise && sunset ? isNightAt(now, sunrise, sunset) : false;
+
+  return (
+    <div className="pt-4 space-y-4">
+      <CurrentConditions
+        current={current}
+        hourly={hourly}
+        isNight={isNight}
+        city={location.name}
+        sunrise={sunrise}
+        sunset={sunset}
+        sunshineSeconds={daily.sunshine_duration[0]}
+        uvMax={daily.uv_index_max[0]}
+      />
+      <NowcastStrip minutely={response.minutely_15} now={now} />
+      <HourlyStrip hourly={hourly} now={now} daily={daily} />
+      <DailyForecast daily={daily} />
+      <AirQualityCard location={location} />
+      <LastUpdated fetchedAt={fetchedAt} fromCache={fromCache} />
+    </div>
   );
 }
 
