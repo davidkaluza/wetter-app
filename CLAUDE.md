@@ -35,6 +35,8 @@ Icons are generated, not committed: `node scripts/generate-icons.mjs` writes `pu
 
 **Code → UI mapping.** `src/lib/weather-codes.ts` is the single source of truth for WMO weather codes: emoji (day/night variants), condition family, and theme tokens. Any new UI that reacts to weather conditions should go through `meta()`/`icon()`/`tokensFor()` — do not re-map WMO codes elsewhere.
 
+**Place photo.** `PlaceBackground` shows a photo of the active location behind the cards (`src/services/place-image.ts`: English Wikipedia article, else the most notable article within 10 km). Metadata is cached in IndexedDB for 30 days, image files by the service worker. Without a photo the gray gradient on `body::before` stays visible. `PhotoCredit` is a licence requirement — keep it.
+
 **Routing.** No router — a single `tab: 'forecast' | 'radar'` state in `App.tsx`. `RadarView` is `React.lazy()`-imported so Leaflet is split into a `map` chunk (see `manualChunks` in `vite.config.ts`). Keep it lazy; the bundle budget depends on it.
 
 **Weather map.** Leaflet with an OpenTopoMap raster base (free, no API key, topographic contours + shaded relief) and a RainViewer radar overlay animated through a frame index. Deliberately key-less — see the earlier iteration in the git history (MapLibre + MapTiler + OpenWeatherMap) if you need to reintroduce vector tiles or temperature / cloud / wind overlays; the user rejected that path for the exposed-key tradeoff.

@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppShell } from './components/AppShell';
 import { ForecastView } from './components/ForecastView';
+import { PlaceBackground } from './components/PlaceBackground';
 import { InstallHint } from './components/InstallHint';
 import { useFavoritesStore } from './stores/favorites';
 import { useThemeEngine } from './stores/theme';
@@ -29,6 +30,7 @@ export default function App() {
 
   return (
     <AppShell tab={tab} onTabChange={setTab}>
+      {active && <PlaceBackground location={active} />}
       {tab === 'forecast' && active && <ForecastView location={active} />}
       {tab === 'forecast' && !active && <ForecastView.Empty />}
       {tab === 'radar' && active && (

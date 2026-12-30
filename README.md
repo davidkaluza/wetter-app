@@ -78,6 +78,7 @@ node scripts/generate-readme-qr.mjs https://davidkaluza.github.io/wetter-app/
 
 - **Open-Meteo Forecast / Air-Quality / Geocoding API** — frei, kein API-Key, DWD-Datengrundlage für Deutschland
 - **RainViewer Tiles** — frei, kein API-Key, Max-Zoom 7 — Niederschlags-Overlay
+- **Wikipedia / Wikimedia Commons** — frei, kein API-Key, Ortsfotos als Hintergrund (Nachweis am Seitenende)
 - **OpenTopoMap** — frei, kein API-Key, topografische Basiskarte
 
 ## Datenschutz
@@ -85,6 +86,7 @@ node scripts/generate-readme-qr.mjs https://davidkaluza.github.io/wetter-app/
 - Keine Nutzer-Accounts, kein Backend, kein Tracking
 - Favoriten liegen ausschließlich im Browser (`localStorage`)
 - Wetterdaten werden lokal in IndexedDB zwischengespeichert
+- Für das Hintergrundfoto gehen Ortsname und gerundete Koordinaten an Wikipedia
 - Geolocation wird nur auf expliziten Klick angefragt
 
 ## Lizenz

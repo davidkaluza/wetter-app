@@ -12,6 +12,7 @@ import { NowcastStrip } from './NowcastStrip';
 import { AirQualityCard } from './AirQualityCard';
 import { PullToRefresh } from './PullToRefresh';
 import { LastUpdated } from './LastUpdated';
+import { PhotoCredit } from './PhotoCredit';
 
 interface Props {
   location: Location;
@@ -177,7 +178,9 @@ function ForecastPage({ location, data }: { location: Location; data: WeatherDat
       <HourlyStrip hourly={hourly} now={now} daily={daily} />
       <DailyForecast daily={daily} />
       <AirQualityCard location={location} />
-      <LastUpdated fetchedAt={fetchedAt} fromCache={fromCache} />
+      <LastUpdated fetchedAt={fetchedAt} fromCache={fromCache}>
+        <PhotoCredit location={location} />
+      </LastUpdated>
     </div>
   );
 }

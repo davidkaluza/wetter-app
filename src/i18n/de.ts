@@ -29,6 +29,7 @@ export const de: Translations = {
     manageFavorites: 'Favoriten verwalten',
     installHintIos: 'Zum Home-Bildschirm hinzufügen: Teilen → „Zum Home-Bildschirm"',
     dismiss: 'OK',
+    photo: 'Foto',
   },
   forecast: {
     now: 'Jetzt',

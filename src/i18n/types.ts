@@ -27,6 +27,7 @@ export interface Translations {
     manageFavorites: string;
     installHintIos: string;
     dismiss: string;
+    photo: string;
   };
   forecast: {
     now: string;

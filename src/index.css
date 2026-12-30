@@ -53,7 +53,7 @@ body,
 }
 
 html {
-  transition: --color-wx-bg-start 600ms ease, --color-wx-bg-end 600ms ease;
+  transition: --color-wx-bg-start 1000ms ease, --color-wx-bg-end 1000ms ease;
   scroll-behavior: smooth;
   /* Explicit iOS momentum hint — a no-op on modern Safari but keeps
      legacy webviews using inertial scrolling. */
@@ -87,10 +87,64 @@ body::before {
 .wx-card {
   background: var(--color-wx-card);
   border: 1px solid var(--color-wx-card-border);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-radius: 1.25rem;
   color: var(--color-wx-fg);
+}
+
+/* Place photo behind everything. The scrim starts solid under the header (no
+   seam against its opaque surface) and then opens up to the photo. */
+.wx-photo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.wx-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1000ms ease;
+  filter: brightness(0.75);
+}
+
+.wx-photo img[data-active='true'] {
+  opacity: 1;
+}
+
+.wx-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1000ms ease;
+  background: linear-gradient(
+    to bottom,
+    var(--color-wx-bg-start) calc(env(safe-area-inset-top) + 5rem),
+    color-mix(in srgb, var(--color-wx-bg-start) 25%, transparent)
+      calc(env(safe-area-inset-top) + 13rem)
+  );
+}
+
+.wx-has-photo .wx-photo::after {
+  opacity: 1;
+}
+
+/* Cards need their own tint over a photo: bright skies would swallow the text. */
+.wx-has-photo .wx-card {
+  background: color-mix(in srgb, var(--color-wx-bg-start) 62%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+/* Content scrolls underneath the tab bar, so it needs to be denser. */
+.wx-has-photo nav .wx-card {
+  background: color-mix(in srgb, var(--color-wx-bg-start) 85%, transparent);
 }
 
 /* Header surface: solid fill that extends into the safe-area, so scrolled
@@ -145,17 +199,17 @@ body::before {
 /* Favorite switch: the old page fades out from where the finger left it while
    the new one fades in on top. Start values are set inline as custom props. */
 .wx-enter {
-  animation: wxEnter 450ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: wxEnter 900ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
   will-change: transform, opacity;
 }
 
 .wx-leave {
-  animation: wxLeave 350ms ease-out both;
+  animation: wxLeave 700ms ease-out both;
   will-change: transform, opacity;
 }
 
 .wx-fade-in {
-  animation: wxEnter 450ms ease-out;
+  animation: wxEnter 900ms ease-out;
 }
 
 @keyframes wxEnter {
